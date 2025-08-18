@@ -18,6 +18,10 @@ export default function Home() {
               <a href="#how-it-works" className="text-muted hover:text-foreground transition-colors">How It Works</a>
               <a href="#features" className="text-muted hover:text-foreground transition-colors">Features</a>
               <a href="#pricing" className="text-muted hover:text-foreground transition-colors">Pricing</a>
+              <a href="/ai-story-generator-for-kids" className="text-muted hover:text-foreground transition-colors flex items-center space-x-1">
+                <span>👶</span>
+                <span>For Kids</span>
+              </a>
               <a href="/blog/best-ai-story-generator-2025" className="text-muted hover:text-foreground transition-colors">Blog</a>
               <a 
                 href="/ai-free-story-generator" 
@@ -60,6 +64,12 @@ export default function Home() {
             >
               Try Free — No Sign-up Required
           </a>
+          <a
+              href="/ai-story-generator-for-kids" 
+              className="inline-flex items-center px-8 py-4 bg-purple-600 text-white rounded-lg font-medium hover:bg-purple-700 transition-colors shadow-lg"
+            >
+              👶 Safe Stories for Kids
+            </a>
           <a
               href="#pricing" 
               className="inline-flex items-center px-8 py-4 bg-white border-2 border-primary text-primary rounded-lg font-medium hover:bg-primary hover:text-white transition-colors"
