@@ -3,6 +3,42 @@ import StoryGenerator from '@/components/story-generator';
 export default function Home() {
   return (
     <div className="min-h-screen bg-background">
+      {/* Navigation Bar */}
+      <nav className="bg-white/80 backdrop-blur-md border-b border-border sticky top-0 z-50">
+        <div className="max-w-6xl mx-auto px-4">
+          <div className="flex items-center justify-between h-16">
+            {/* Logo */}
+            <div className="flex items-center space-x-2">
+              <span className="text-2xl">✨</span>
+              <span className="font-bold text-xl text-foreground">AI Story Generator</span>
+            </div>
+            
+            {/* Navigation Links */}
+            <div className="hidden md:flex items-center space-x-6">
+              <a href="#how-it-works" className="text-muted hover:text-foreground transition-colors">How It Works</a>
+              <a href="#features" className="text-muted hover:text-foreground transition-colors">Features</a>
+              <a href="#pricing" className="text-muted hover:text-foreground transition-colors">Pricing</a>
+              <a href="/blog/best-ai-story-generator-2025" className="text-muted hover:text-foreground transition-colors">Blog</a>
+              <a 
+                href="/ai-free-story-generator" 
+                className="inline-flex items-center px-4 py-2 bg-primary text-white rounded-lg font-medium hover:bg-primary-hover transition-colors"
+              >
+                Try Free
+              </a>
+            </div>
+            
+            {/* Mobile Menu Button */}
+            <div className="md:hidden">
+              <button className="text-muted hover:text-foreground">
+                <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </nav>
+      
       {/* Hero Section */}
       <section className="relative py-20 px-4">
         <div className="max-w-6xl mx-auto text-center">
@@ -23,8 +59,8 @@ export default function Home() {
               className="inline-flex items-center px-8 py-4 bg-primary text-white rounded-lg font-medium hover:bg-primary-hover transition-colors shadow-lg"
             >
               Try Free — No Sign-up Required
-            </a>
-            <a 
+          </a>
+          <a
               href="#pricing" 
               className="inline-flex items-center px-8 py-4 bg-white border-2 border-primary text-primary rounded-lg font-medium hover:bg-primary hover:text-white transition-colors"
             >
@@ -48,7 +84,7 @@ export default function Home() {
       </section>
 
       {/* How It Works */}
-      <section className="py-16 px-4 bg-white">
+      <section id="how-it-works" className="py-16 px-4 bg-white">
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-16">
             <h2 className="text-3xl font-bold text-foreground mb-4">
@@ -92,7 +128,7 @@ export default function Home() {
       </section>
 
       {/* Features Grid */}
-      <section className="py-16 px-4">
+      <section id="features" className="py-16 px-4">
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-16">
             <h2 className="text-3xl font-bold text-foreground mb-4">
@@ -296,8 +332,8 @@ export default function Home() {
               className="inline-flex items-center px-8 py-4 bg-white text-primary rounded-lg font-medium hover:bg-gray-50 transition-colors shadow-lg"
             >
               Start Creating Stories →
-            </a>
-            <a 
+        </a>
+        <a
               href="#pricing" 
               className="inline-flex items-center px-8 py-4 bg-transparent border-2 border-white text-white rounded-lg font-medium hover:bg-white hover:text-primary transition-colors"
             >
