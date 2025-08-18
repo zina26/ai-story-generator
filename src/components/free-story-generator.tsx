@@ -97,7 +97,7 @@ From that day forward, whenever children needed inspiration or comfort, they wou
   const remainingGenerations = 3 - state.generationsToday;
 
   return (
-    <div id="generator" className="max-w-4xl mx-auto space-y-8">
+    <div id="generator" className="max-w-[1400px] mx-auto space-y-8 px-4">
       {/* Generation Counter */}
       <div className="text-center">
         <div className="inline-flex items-center px-4 py-2 bg-secondary rounded-full">
@@ -107,110 +107,142 @@ From that day forward, whenever children needed inspiration or comfort, they wou
         </div>
       </div>
 
-      {/* Generator Form */}
-      <Card>
-        <CardHeader>
-          <CardTitle>🎯 Create Your Free Story</CardTitle>
-          <CardDescription>
-            Choose your genre and add a prompt to generate your story instantly
-          </CardDescription>
-        </CardHeader>
-        <CardContent className="space-y-6">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <Select
-              label="Story Genre"
-              options={genreOptions}
-              value={state.genre}
-              onChange={(e) => setState(prev => ({ ...prev, genre: e.target.value }))}
-            />
-          </div>
-          
-          <Textarea
-            label="Story Prompt"
-            placeholder="e.g., A brave knight discovers a hidden dragon egg..."
-            value={state.prompt}
-            onChange={(e) => setState(prev => ({ ...prev, prompt: e.target.value }))}
-            rows={3}
-          />
-          
-          <Button
-            onClick={handleGenerate}
-            loading={state.isGenerating}
-            className="w-full"
-            size="lg"
-            disabled={remainingGenerations <= 0}
-          >
-            {state.isGenerating ? 'Generating your story...' : '✨ Generate Story'}
-          </Button>
-        </CardContent>
-      </Card>
+      {/* Left-Right Layout */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
+        {/* Left Side - Input Panel */}
+        <div className="space-y-6">
+          {/* Generator Form */}
+          <Card className="h-fit">
+            <CardHeader>
+              <CardTitle>🎯 Create Your Free Story</CardTitle>
+              <CardDescription>
+                Choose your genre and add a prompt to generate your story instantly
+              </CardDescription>
+            </CardHeader>
+            <CardContent className="space-y-6">
+              <Select
+                label="Story Genre"
+                options={genreOptions}
+                value={state.genre}
+                onChange={(e) => setState(prev => ({ ...prev, genre: e.target.value }))}
+              />
+              
+              <Textarea
+                label="Story Prompt"
+                placeholder="e.g., A brave knight discovers a hidden dragon egg..."
+                value={state.prompt}
+                onChange={(e) => setState(prev => ({ ...prev, prompt: e.target.value }))}
+                rows={4}
+              />
+              
+              <Button
+                onClick={handleGenerate}
+                loading={state.isGenerating}
+                className="w-full"
+                size="lg"
+                disabled={remainingGenerations <= 0}
+              >
+                {state.isGenerating ? 'Generating your story...' : '✨ Generate Story'}
+              </Button>
+            </CardContent>
+          </Card>
 
-      {/* Prebuilt Prompts */}
-      <div className="text-center">
-        <h3 className="text-lg font-semibold text-foreground mb-4">Try These Popular Prompts:</h3>
-        <div className="flex flex-wrap justify-center gap-3">
-          {prebuiltPrompts.map((prompt, index) => (
-            <button
-              key={index}
-              onClick={() => handlePrebuiltPrompt(prompt)}
-              className="px-4 py-2 bg-white border border-border rounded-lg text-sm text-muted hover:text-foreground hover:border-primary transition-colors"
-            >
-              {prompt}
-            </button>
-          ))}
+          {/* Prebuilt Prompts */}
+          <Card>
+            <CardHeader>
+              <CardTitle className="text-lg">💡 Popular Prompts</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <div className="grid grid-cols-1 gap-3">
+                {prebuiltPrompts.map((prompt, index) => (
+                  <button
+                    key={index}
+                    onClick={() => handlePrebuiltPrompt(prompt)}
+                    className="p-3 bg-background border border-border rounded-lg text-sm text-left text-muted hover:text-foreground hover:border-primary transition-colors"
+                  >
+                    {prompt}
+                  </button>
+                ))}
+              </div>
+            </CardContent>
+          </Card>
+        </div>
+
+        {/* Right Side - Output Panel */}
+        <div>
+          <Card className="h-full min-h-[600px]">
+            <CardHeader>
+              <CardTitle>📖 Your Generated Story</CardTitle>
+              <CardDescription>
+                {state.story ? (
+                  <>
+                    Your AI-generated story is ready! Drag the bottom-right corner to resize. 
+                    {remainingGenerations === 0 && (
+                      <span className="text-primary"> Sign up to save and export your stories.</span>
+                    )}
+                  </>
+                ) : (
+                  "Your story will appear here after generation. You can resize the viewing area."
+                )}
+              </CardDescription>
+            </CardHeader>
+            <CardContent className="space-y-6">
+              {state.story ? (
+                <>
+                  <div 
+                    className="bg-background border rounded-lg p-6 overflow-y-auto resize-y min-h-96 max-h-[800px] resizable-story-container"
+                    style={{ height: '400px' }}
+                  >
+                    <Typewriter 
+                      text={state.story}
+                      speed={20}
+                      className="text-foreground text-left"
+                    />
+                  </div>
+                  
+                  <div className="flex flex-wrap gap-3">
+                    <Button
+                      onClick={copyToClipboard}
+                      variant="primary"
+                      size="md"
+                    >
+                      📋 Copy Story
+                    </Button>
+                    {remainingGenerations === 0 ? (
+                      <Button
+                        variant="outline"
+                        size="md"
+                        onClick={() => setState(prev => ({ ...prev, showUpgradePrompt: true }))}
+                      >
+                        💎 Sign up to save & export
+                      </Button>
+                    ) : (
+                      <Button
+                        variant="secondary"
+                        size="md"
+                        disabled
+                      >
+                        📄 Export (Pro Feature)
+                      </Button>
+                    )}
+                  </div>
+                </>
+              ) : (
+                <div 
+                  className="flex items-center justify-center border-2 border-dashed border-border rounded-lg resize-y min-h-96 max-h-[800px] resizable-story-container"
+                  style={{ height: '400px' }}
+                >
+                  <div className="text-center text-muted">
+                    <div className="text-4xl mb-4">✨</div>
+                    <p className="text-lg font-medium mb-2">Ready to create magic?</p>
+                    <p className="text-sm">Choose a genre and prompt, then click generate to see your story appear here</p>
+                  </div>
+                </div>
+              )}
+            </CardContent>
+          </Card>
         </div>
       </div>
-
-      {/* Generated Story Output */}
-      {state.story && (
-        <Card>
-          <CardHeader>
-            <CardTitle>📖 Your Generated Story</CardTitle>
-            <CardDescription>
-              Your AI-generated story is ready! 
-              {remainingGenerations === 0 && (
-                <span className="text-primary"> Sign up to save and export your stories.</span>
-              )}
-            </CardDescription>
-          </CardHeader>
-          <CardContent className="space-y-6">
-            <div className="bg-background border rounded-lg p-6 max-h-96 overflow-y-auto">
-              <Typewriter 
-                text={state.story}
-                speed={20}
-                className="text-foreground"
-              />
-            </div>
-            
-            <div className="flex flex-wrap gap-4">
-              <Button
-                onClick={copyToClipboard}
-                variant="primary"
-                size="lg"
-              >
-                📋 Copy Story
-              </Button>
-              {remainingGenerations === 0 ? (
-                <Button
-                  variant="outline"
-                  size="lg"
-                  onClick={() => setState(prev => ({ ...prev, showUpgradePrompt: true }))}
-                >
-                  💎 Sign up to save & export
-                </Button>
-              ) : (
-                <Button
-                  variant="secondary"
-                  size="lg"
-                  disabled
-                >
-                  📄 Export (Pro Feature)
-                </Button>
-              )}
-            </div>
-          </CardContent>
-        </Card>
-      )}
 
       {/* Upgrade Prompt Modal */}
       {state.showUpgradePrompt && (

@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import FreeStoryGenerator from '@/components/free-story-generator';
 
 export const metadata: Metadata = {
-  title: "Free AI Story Generator — No Sign Up Needed | AI Story Generator",
-  description: "Generate up to 3 free stories per day. Quick, safe, fun. Try the AI Story Generator — free, no email required. Perfect for writers, educators, and content creators.",
+  title: "AI Free Story Generator — No Sign Up Needed | AI Story Generator",
+  description: "AI free story generator with no sign up required. Generate up to 3 free stories per day. Quick, safe, fun. Perfect for writers, educators, and content creators.",
 };
 
 export default function FreePage() {
@@ -11,15 +11,15 @@ export default function FreePage() {
     <div className="min-h-screen bg-background">
       {/* Hero Section */}
       <section className="relative py-20 px-4">
-        <div className="max-w-4xl mx-auto text-center">
+        <div className="max-w-6xl mx-auto text-center">
           <h1 className="text-4xl md:text-5xl font-bold text-foreground mb-6 leading-tight">
-            Free AI Story Generator — No Sign Up Needed
+            AI Free Story Generator — No Sign Up Needed
           </h1>
           <p className="text-xl text-muted max-w-2xl mx-auto mb-12 leading-relaxed">
-            Generate up to 3 free stories per day. Quick, safe, fun.
+            Generate up to 3 free AI stories per day. Quick, safe, fun.
           </p>
           <p className="text-lg text-primary font-medium mb-8">
-            Try the AI Story Generator — free, no email required.
+            Try our AI free story generator — no email required.
           </p>
 
           {/* Free Story Generator Component */}
@@ -81,25 +81,25 @@ export default function FreePage() {
       {/* SEO Content Block */}
       <section className="py-16 px-4">
         <div className="max-w-4xl mx-auto">
-          <h2 className="text-3xl font-bold text-foreground mb-8">Why Use a Free AI Story Generator?</h2>
+          <h2 className="text-3xl font-bold text-foreground mb-8">Why Use an AI Free Story Generator?</h2>
           <div className="prose prose-lg max-w-none text-muted leading-relaxed space-y-6">
             <p>
-              A free AI story generator is the perfect starting point for anyone looking to explore AI-powered creative writing 
-              without any upfront commitment. Our free AI story generator allows you to create up to 3 unique stories per day, 
+              An AI free story generator is the perfect starting point for anyone looking to explore AI-powered creative writing 
+              without any upfront commitment. Our AI free story generator allows you to create up to 3 unique stories per day, 
               giving you plenty of opportunity to test the capabilities of artificial intelligence in storytelling.
             </p>
             <p>
               Whether you're a beginner writer seeking inspiration, a parent looking for quick bedtime stories, or an educator 
-              needing creative content for your students, our free AI story generator provides instant access to professional-quality 
+              needing creative content for your students, our AI free story generator provides instant access to professional-quality 
               narratives. No sign-up required means you can start generating stories immediately without sharing personal information.
             </p>
             <p>
-              The free version includes all essential features: multiple genre options, customizable story length, tone control, 
+              The AI free story generator includes all essential features: multiple genre options, customizable story length, tone control, 
               and the innovative three-step generation process. You'll experience the same advanced AI technology that powers 
               our premium version, with the only limitation being the daily story count and basic export options.
             </p>
             <p>
-              Many users find that 3 free stories per day is sufficient for casual creative writing, brainstorming sessions, 
+              Many users find that 3 free AI stories per day is sufficient for casual creative writing, brainstorming sessions, 
               or educational purposes. However, when you're ready to unlock unlimited creativity, seamless exports, and premium 
               features, upgrading to our Pro plan ensures you never hit a creative roadblock again.
             </p>
@@ -114,14 +114,14 @@ export default function FreePage() {
             Ready to Create Amazing Stories?
           </h2>
           <p className="text-xl text-blue-100 mb-8">
-            Start with our free generator today, no email required
+            Start with our AI free story generator today, no email required
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <a 
               href="#generator" 
               className="inline-flex items-center px-8 py-4 bg-white text-primary rounded-lg font-medium hover:bg-gray-50 transition-colors shadow-lg"
             >
-              Generate Your Free Story
+              Generate Your Free AI Story
             </a>
             <a 
               href="/" 

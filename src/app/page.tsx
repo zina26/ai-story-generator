@@ -19,7 +19,7 @@ export default function Home() {
           {/* Hero CTAs */}
           <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-12">
             <a 
-              href="#generator" 
+              href="/ai-free-story-generator" 
               className="inline-flex items-center px-8 py-4 bg-primary text-white rounded-lg font-medium hover:bg-primary-hover transition-colors shadow-lg"
             >
               Try Free — No Sign-up Required
@@ -84,7 +84,7 @@ export default function Home() {
           </div>
           
           <div className="text-center">
-            <a href="#generator" className="inline-flex items-center px-8 py-4 bg-primary text-white rounded-lg font-medium hover:bg-primary-hover transition-colors shadow-lg">
+            <a href="/ai-free-story-generator" className="inline-flex items-center px-8 py-4 bg-primary text-white rounded-lg font-medium hover:bg-primary-hover transition-colors shadow-lg">
               Try Free Generator
             </a>
           </div>
@@ -159,7 +159,7 @@ export default function Home() {
                 <li className="flex items-center"><span className="text-green-500 mr-2">✓</span>Basic export options</li>
                 <li className="flex items-center"><span className="text-green-500 mr-2">✓</span>No sign-up required</li>
               </ul>
-              <a href="#generator" className="block w-full py-3 px-6 bg-secondary text-foreground rounded-lg font-medium hover:bg-gray-200 transition-colors">
+              <a href="/ai-free-story-generator" className="block w-full py-3 px-6 bg-secondary text-foreground rounded-lg font-medium hover:bg-gray-200 transition-colors">
                 Start Free
               </a>
             </div>
@@ -292,7 +292,7 @@ export default function Home() {
           
           <div className="flex flex-col sm:flex-row gap-4 justify-center mb-8">
             <a 
-              href="#generator" 
+              href="/ai-free-story-generator" 
               className="inline-flex items-center px-8 py-4 bg-white text-primary rounded-lg font-medium hover:bg-gray-50 transition-colors shadow-lg"
             >
               Start Creating Stories →
@@ -339,7 +339,7 @@ export default function Home() {
             <div>
               <h4 className="font-semibold text-foreground mb-4">Tools</h4>
               <ul className="space-y-2 text-muted text-sm">
-                <li><a href="/free" className="hover:text-primary">Free Generator</a></li>
+                <li><a href="/ai-free-story-generator" className="hover:text-primary">AI Free Generator</a></li>
                 <li><a href="/best-ai-story-generator" className="hover:text-primary">Best AI Story Generator</a></li>
                 <li><a href="/for-kids" className="hover:text-primary">Stories for Kids</a></li>
                 <li><a href="/with-pictures" className="hover:text-primary">Stories with Pictures</a></li>

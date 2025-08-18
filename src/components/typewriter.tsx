@@ -38,7 +38,7 @@ const Typewriter: React.FC<TypewriterProps> = ({
 
   return (
     <div className={`relative ${className}`}>
-      <pre className="whitespace-pre-wrap text-base leading-relaxed font-sans">
+      <pre className="whitespace-pre-wrap text-base leading-relaxed font-sans text-left">
         {displayText}
         {showCursor && (
           <span 

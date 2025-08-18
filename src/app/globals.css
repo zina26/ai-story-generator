@@ -56,3 +56,66 @@ body {
     border-color: var(--primary);
   }
 }
+
+/* 可调整大小的容器样式 */
+.resizable-story-container {
+  resize: vertical;
+  overflow: auto;
+  position: relative;
+}
+
+/* 美化拖拽控制器 */
+.resizable-story-container::-webkit-resizer {
+  background: linear-gradient(135deg, #3B82F6 0%, #2563EB 100%);
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(59, 130, 246, 0.25);
+  width: 20px;
+  height: 20px;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  position: relative;
+  cursor: se-resize;
+}
+
+/* 添加纹理效果 */
+.resizable-story-container::-webkit-resizer {
+  background-image: 
+    radial-gradient(circle at 4px 4px, rgba(255,255,255,0.3) 1px, transparent 1px),
+    radial-gradient(circle at 10px 10px, rgba(255,255,255,0.2) 1px, transparent 1px),
+    radial-gradient(circle at 16px 16px, rgba(255,255,255,0.3) 1px, transparent 1px),
+    linear-gradient(135deg, #3B82F6 0%, #2563EB 100%);
+  background-size: 8px 8px, 8px 8px, 8px 8px, 100% 100%;
+}
+
+/* 悬停效果 */
+.resizable-story-container:hover::-webkit-resizer {
+  background: linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%);
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.4);
+  transform: scale(1.05);
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Firefox 和其他浏览器的回退样式 */
+.resizable-story-container {
+  scrollbar-width: thin;
+  scrollbar-color: #3B82F6 #F3F4F6;
+}
+
+/* 自定义滚动条样式 */
+.resizable-story-container::-webkit-scrollbar {
+  width: 8px;
+}
+
+.resizable-story-container::-webkit-scrollbar-track {
+  background: #F3F4F6;
+  border-radius: 4px;
+}
+
+.resizable-story-container::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #3B82F6 0%, #2563EB 100%);
+  border-radius: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.resizable-story-container::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #2563EB 0%, #1D4ED8 100%);
+}
